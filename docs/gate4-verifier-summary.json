@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-25T14:47:31.624Z",
+  "source": "Derived from the author local Gate 4 verifier output gate4-report.json. Session IDs, local paths, raw answers and full tool lists are intentionally omitted.",
+  "verifier": {
+    "passed": 21,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "a: baseline job completed",
+        "passed": true
+      },
+      {
+        "name": "a: gated job completed",
+        "passed": true
+      },
+      {
+        "name": "a: baseline ran ungated (full catalog on first request)",
+        "passed": true
+      },
+      {
+        "name": "a: both arms had zero tool errors",
+        "passed": true
+      },
+      {
+        "name": "b: baseline job completed",
+        "passed": true
+      },
+      {
+        "name": "b: gated job completed",
+        "passed": true
+      },
+      {
+        "name": "b: baseline ran ungated (full catalog on first request)",
+        "passed": true
+      },
+      {
+        "name": "b: both arms had zero tool errors",
+        "passed": true
+      },
+      {
+        "name": "first gated-A attempt exposed the race: full catalog on request 1, gated only on request 2",
+        "passed": true
+      },
+      {
+        "name": "a: gated first request exposes prefetched automation_list (23 tools)",
+        "passed": true
+      },
+      {
+        "name": "a: gated first request stays gated across every header",
+        "passed": true
+      },
+      {
+        "name": "a: gated first request does not expose mutating automation tools from negated wording",
+        "passed": true
+      },
+      {
+        "name": "a: gated reaches automation_list without tool_search/tool_activate/tool_status",
+        "passed": true
+      },
+      {
+        "name": "a: gated did not add discovery requests versus baseline",
+        "passed": true
+      },
+      {
+        "name": "a: gated answer reports both known automations and total 2",
+        "passed": true
+      },
+      {
+        "name": "b: gated did not prefetch an unrelated capability (22 tools)",
+        "passed": true
+      },
+      {
+        "name": "b: gated used only read and answered package name/version 0.4.0",
+        "passed": true
+      },
+      {
+        "name": "follow-up: gated session started at 23 tools",
+        "passed": true
+      },
+      {
+        "name": "follow-up: second non-fast-path user message released the gate to the full catalog",
+        "passed": true
+      },
+      {
+        "name": "follow-up: first turn still used only the prefetched read tool",
+        "passed": true
+      },
+      {
+        "name": "follow-up: second turn produced a non-empty answer without tool errors",
+        "passed": true
+      }
+    ]
+  },
+  "observationsNote": "latencyReductionPct is negative when the gated run was slower than baseline.",
+  "observations": {
+    "a": {
+      "latencyReductionPct": -184.4,
+      "firstRequestTokenReductionPct": 72,
+      "sessionTotalTokenReductionPct": 69.9,
+      "firstRequestSchemaCharsReductionPct": 91.6,
+      "extraDiscoveryToolCalls": []
+    },
+    "b": {
+      "latencyReductionPct": -36,
+      "firstRequestTokenReductionPct": 72.3,
+      "sessionTotalTokenReductionPct": 72.1,
+      "firstRequestSchemaCharsReductionPct": 91.9,
+      "extraDiscoveryToolCalls": []
+    }
+  },
+  "tasks": {
+    "a": {
+      "description": "Read-only: list registered automations",
+      "baseline": {
+        "status": "done",
+        "error": null,
+        "elapsedSeconds": 65.3,
+        "modelRequests": 2,
+        "firstHeaderCount": 189,
+        "firstHeaderSchemaChars": 227618,
+        "firstRequestTotalTokens": 84687,
+        "sessionTotalTokens": 174347,
+        "toolCallCount": 1,
+        "toolErrorCount": 0,
+        "headerCountsBySequence": [
+          {
+            "seq": 15
+          }
+        ]
+      },
+      "gated": {
+        "status": "done",
+        "error": null,
+        "elapsedSeconds": 185.7,
+        "modelRequests": 2,
+        "firstHeaderCount": 23,
+        "firstHeaderSchemaChars": 19021,
+        "firstRequestTotalTokens": 23721,
+        "sessionTotalTokens": 52465,
+        "toolCallCount": 1,
+        "toolErrorCount": 0,
+        "headerCountsBySequence": [
+          {
+            "seq": 15
+          }
+        ]
+      }
+    },
+    "b": {
+      "description": "Read-only: read package.json name and version",
+      "baseline": {
+        "status": "done",
+        "error": null,
+        "elapsedSeconds": 26.4,
+        "modelRequests": 2,
+        "firstHeaderCount": 189,
+        "firstHeaderSchemaChars": 227618,
+        "firstRequestTotalTokens": 84668,
+        "sessionTotalTokens": 169698,
+        "toolCallCount": 1,
+        "toolErrorCount": 0,
+        "headerCountsBySequence": [
+          {
+            "seq": 15
+          }
+        ]
+      },
+      "gated": {
+        "status": "done",
+        "error": null,
+        "elapsedSeconds": 35.9,
+        "modelRequests": 2,
+        "firstHeaderCount": 22,
+        "firstHeaderSchemaChars": 18449,
+        "firstRequestTotalTokens": 23474,
+        "sessionTotalTokens": 47287,
+        "toolCallCount": 1,
+        "toolErrorCount": 0,
+        "headerCountsBySequence": [
+          {
+            "seq": 15
+          }
+        ]
+      }
+    }
+  },
+  "followUp": {
+    "description": "Multi-turn release: first read-only turn, then a non-fast-path user message in the same session",
+    "status": "done",
+    "error": null,
+    "elapsedSeconds": 70.4,
+    "modelRequests": 3,
+    "firstHeaderCount": 23,
+    "lastHeaderCount": 189,
+    "firstRequestTotalTokens": 23744,
+    "sessionTotalTokens": 146505,
+    "toolCallCount": 1,
+    "toolErrorCount": 0,
+    "headerCountsBySequence": [
+      {
+        "seq": 15
+      },
+      {
+        "seq": 34
+      }
+    ]
+  }
+}

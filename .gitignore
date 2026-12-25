@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# local runtime state and logs
+*.log
+runtime.json
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,27 @@
+{
+  "name": "dsh-tool-gateway",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Default-open tool exposure gateway for DeepSeek Harness: full catalog by default, a gated read-only fast path only for proven single-tool read tasks, and automatic release back to the full catalog.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/be-lu-ga/dsh-tool-gateway.git"
+  },
+  "homepage": "https://github.com/be-lu-ga/dsh-tool-gateway#readme",
+  "bugs": {
+    "url": "https://github.com/be-lu-ga/dsh-tool-gateway/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./policy": "./src/policy.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
